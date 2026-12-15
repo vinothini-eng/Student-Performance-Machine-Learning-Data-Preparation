@@ -4,12 +4,14 @@
 # 1. Import libraries
 
 import pandas as pd
-from sklearn.preprocessing import LabelEncoder
 from sklearn.model_selection import train_test_split
 
 # 2. Load the dataset
 
-df = pd.read_csv("C:/Users/Vinothini/Desktop/python programs triaining  period/student_study_hours.csv", sep=";")
+df = pd.read_csv(
+    'C:/Users/Vinothini/Desktop/python programs triaining  period/day5/project 3/student_performance.csv',
+    sep=","
+)
 
 print("\nDataset loaded successfully!")
 
@@ -40,41 +42,23 @@ df["Study_Hours"] = df["Study_Hours"].fillna(
     df["Study_Hours"].mean()
 )
 
+df["Sleep_Hours"] = df["Sleep_Hours"].fillna(
+    df["Sleep_Hours"].mean()
+)
+
 df["Attendance"] = df["Attendance"].fillna(
     df["Attendance"].mean()
 )
 
-df["Department"] = df["Department"].fillna(
-    df["Department"].mode()[0]
+df["Exam_Score"] = df["Exam_Score"].fillna(
+    df["Exam_Score"].mean()
 )
 
-df["Marks"] = df["Marks"].fillna(
-    df["Marks"].mean()
-)
+# 6. Select Features (X) and Target (y)
 
-# 6. Encode categorical column
+X = df[["Study_Hours", "Sleep_Hours", "Attendance"]]
 
-encoder = LabelEncoder()
-
-df["Department"] = encoder.fit_transform(
-    df["Department"]
-)
-
-print("\nEncoded Dataset:")
-print(df)
-
-print("\nDepartment Encoding:")
-for department, code in zip(
-    encoder.classes_,
-    encoder.transform(encoder.classes_)
-):
-    print(department, "=", code)
-
-# 7. Select Features (X) and Target (y)
-
-X = df[["Study_Hours", "Attendance", "Department"]]
-
-y = df["Marks"]
+y = df["Exam_Score"]
 
 print("\nFeatures (X):")
 print(X)
@@ -82,7 +66,7 @@ print(X)
 print("\nTarget (y):")
 print(y)
 
-# 8. Split the dataset
+# 7. Split the dataset
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
@@ -103,7 +87,7 @@ print(y_train)
 print("\nTesting Target:")
 print(y_test)
 
-# 9. Display final shapes
+# 8. Display final shapes
 
 print("\nFINAL DATA SPLIT")
 
